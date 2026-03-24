@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #8b5cf6;
+  --color-primary-glow: #a78bfa;
+  --color-background: #f5f3ff;
+  --color-surface: #ffffff;
+  --color-text: #1e1b4b;
+  --color-text-muted: #64748b;
+  --animate-spin-slow: spin 8s linear infinite;
+}
+
+@layer base {
+  :root {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: 'Outfit', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #f5f3ff 0%, #fdf2f8 50%, #f0f9ff 100%);
+    background-attachment: fixed;
+  }
+}
+
+@layer utilities {
+  .fade-in {
+    animation: fadeIn 0.5s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .clay-card {
+    background-color: var(--color-surface);
+    border-radius: 1.5rem;
+    box-shadow:
+      8px 8px 16px rgba(166, 160, 200, 0.15),
+      -8px -8px 16px rgba(255, 255, 255, 0.8),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.9),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .clay-card-interactive:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      12px 12px 24px rgba(166, 160, 200, 0.2),
+      -12px -12px 24px rgba(255, 255, 255, 0.9),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.95),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.02);
+  }
+
+  .clay-button {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+    border-radius: 1rem;
+    font-weight: 600;
+    border: none;
+    box-shadow:
+      4px 4px 12px rgba(139, 92, 246, 0.35),
+      -4px -4px 12px rgba(255, 255, 255, 0.8),
+      inset 1px 1px 3px rgba(255, 255, 255, 0.35),
+      inset -1px -1px 3px rgba(0, 0, 0, 0.08);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .clay-button:hover {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    box-shadow:
+      6px 6px 16px rgba(139, 92, 246, 0.45),
+      -6px -6px 16px rgba(255, 255, 255, 0.85),
+      inset 1px 1px 3px rgba(255, 255, 255, 0.4),
+      inset -1px -1px 3px rgba(0, 0, 0, 0.06);
+  }
+
+  .clay-button:active {
+    box-shadow:
+      inset 4px 4px 8px rgba(0, 0, 0, 0.15),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.25);
+    transform: translateY(1px);
+  }
+
+  .clay-button-secondary {
+    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+    color: var(--color-text);
+    border-radius: 1rem;
+    font-weight: 600;
+    border: none;
+    box-shadow:
+      4px 4px 10px rgba(148, 163, 184, 0.15),
+      -4px -4px 10px rgba(255, 255, 255, 0.9),
+      inset 2px 2px 4px rgba(255, 255, 255, 0.85),
+      inset -2px -2px 4px rgba(0, 0, 0, 0.04);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .clay-button-secondary:hover {
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+  }
+
+  .clay-button-secondary:active {
+    box-shadow:
+      inset 4px 4px 8px rgba(0, 0, 0, 0.08),
+      inset -4px -4px 8px rgba(255, 255, 255, 0.5);
+    transform: translateY(1px);
+  }
+
+  .clay-input {
+    background-color: #f8fafc;
+    color: var(--color-text);
+    border-radius: 1rem;
+    box-shadow:
+      inset 3px 3px 6px #e2e8f0,
+      inset -3px -3px 6px #ffffff;
+    padding: 0.75rem 1rem;
+    outline: none;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1.5px solid transparent;
+  }
+
+  .clay-input:focus {
+    box-shadow:
+      inset 3px 3px 6px #cbd5e1,
+      inset -3px -3px 6px #ffffff;
+    border-color: rgba(139, 92, 246, 0.4);
+  }
+
+  .clay-input::placeholder {
+    color: #94a3b8;
+  }
+}
